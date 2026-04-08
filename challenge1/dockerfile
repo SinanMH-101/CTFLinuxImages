@@ -1,0 +1,20 @@
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get install -y \
+    bash curl nano vim less procps iproute2 net-tools wget \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN wget -O /usr/local/bin/ttyd \
+    https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64 \
+    && chmod +x /usr/local/bin/ttyd
+
+RUN useradd -m -s /bin/bash student && echo 'student:student' | chpasswd
+
+COPY challenge/ /home/student/challenge/
+RUN chown -R student:student /home/student/challenge
+
+USER student
+WORKDIR /home/student/challenge
+
+EXPOSE 7681
+CMD ["ttyd", "--writable", "-i", "0.0.0.0", "-p", "7681", "bash", "-il"]
