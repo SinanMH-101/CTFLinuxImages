@@ -1,0 +1,3 @@
+SOC analyst note:
+- These exports are noisy. Search for suspicious backdoor-related indicators.
+- The fragments appear encoded.
