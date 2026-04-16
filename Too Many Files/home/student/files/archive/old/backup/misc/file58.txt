@@ -1,0 +1,5 @@
+draft
+linux practice
+lecture summary
+shopping list
+todo

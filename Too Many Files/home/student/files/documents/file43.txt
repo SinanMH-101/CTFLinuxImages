@@ -1,0 +1,3 @@
+linux practice
+backup copy
+temporary file

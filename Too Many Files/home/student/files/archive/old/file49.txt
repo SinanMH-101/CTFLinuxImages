@@ -1,0 +1,5 @@
+draft
+lecture summary
+meeting notes
+random text
+linux practice
