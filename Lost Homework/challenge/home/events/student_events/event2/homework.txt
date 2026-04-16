@@ -1,0 +1,3 @@
+Looks like you finally found the homework!!
+
+Flag: HM2025{H0mEworK1!}

@@ -20,8 +20,8 @@ RUN apt-get update && apt-get install -y \
 # Create ssh runtime dir
 RUN mkdir -p /var/run/sshd
 
-# Create only the student user
-RUN useradd -m -s /bin/bash student
+# Create student user with home set to /home
+RUN useradd -d /home -s /bin/bash student
 
 # Empty password for student so they can just press Enter
 RUN passwd -d student
@@ -29,10 +29,14 @@ RUN passwd -d student
 # Copy the full challenge home structure
 COPY home/ /home/
 
-# Let student access everything
+# Let student access everything inside /home
 RUN chown -R student:student /home && \
     chmod -R u+rwX /home && \
     chmod -R o+rX /home
+
+# Start SSH sessions in /home
+RUN echo 'cd /home' >> /etc/profile && \
+    echo 'cd /home' >> /root/.profile || true
 
 # SSH config
 RUN sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config && \
@@ -41,6 +45,8 @@ RUN sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh
     bash -c 'grep -q "^AllowUsers" /etc/ssh/sshd_config && \
     sed -i "s/^AllowUsers.*/AllowUsers student/" /etc/ssh/sshd_config || \
     echo "AllowUsers student" >> /etc/ssh/sshd_config'
+
+WORKDIR /home
 
 EXPOSE 22
 
