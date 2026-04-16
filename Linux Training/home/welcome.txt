@@ -1,0 +1,5 @@
+Welcome!
+
+Your first task is to learn how to navigate the Linux environment.
+
+Head over to the task folder and read flag.txt to complete the training. 
